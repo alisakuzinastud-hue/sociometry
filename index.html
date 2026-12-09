@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Социометрия · группа 404</title>
+<style>
+:root{--bg:#F5F4EE;--card:#FFFFFF;--ink:#1F1E1D;--muted:#6B6A63;--line:#E6E2D8;--soft:#F0EDE4;--accent:#C96442;--accent2:#B8323A;--accentSoft:#F6E3DA;--blue:#4F6D9A;--blueSoft:#E3EAF4;--ok:#5B7F4E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+header h1{font:500 26px/1.2 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.2px}
+header p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.spark{width:38px;height:38px;flex:none}
+nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;width:max-content;max-width:100%;margin-bottom:22px;border:1px solid var(--line)}
+nav button{border:0;background:transparent;padding:8px 16px;border-radius:9px;font:inherit;color:var(--muted);cursor:pointer}
+nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px;margin-bottom:16px}
+.card h2{font:500 19px/1.35 Georgia,serif;margin:0 0 6px}
+.card h3{font:500 16.5px/1.4 Georgia,serif;margin:0 0 4px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accentSoft);color:var(--accent);font-size:12.5px;font-weight:600;margin-right:8px;vertical-align:2px}
+.num.neg{background:var(--blueSoft);color:var(--blue)}
+.instr{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0 16px;font-size:14.5px}
+.instr p{margin:0 0 8px}.instr p:last-child{margin:0}
+select,textarea,input[type=number]{font:inherit;color:var(--ink);background:#FDFCF9;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--accentSoft);border-color:var(--accent2)}
+label.lbl{display:block;font-weight:500;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:#FDFCF9;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink);transition:.12s}
+.chip:hover{border-color:var(--accent2)}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.sel.neg{background:var(--blue);border-color:var(--blue)}
+.chip:disabled{opacity:.38;cursor:not-allowed}
+.counter{font-size:12.5px;color:var(--muted);margin-top:10px}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:500;padding:10px 18px;border-radius:10px;cursor:pointer}
+.btn:hover{background:#B5573A}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.danger{background:transparent;color:#A3402B;border:1px solid #E9C9BE}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:#A3402B;font-size:14px;margin-top:10px;min-height:1px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;height:90px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 14px}
+.seg button{border:0;background:#FDFCF9;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--ink);color:#fff}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.mx{border-collapse:collapse;font-size:13px;min-width:100%}
+.mx th,.mx td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+.mx thead th{background:var(--soft);font-weight:600}
+.mx th.rn{text-align:left;font-weight:400;background:#FDFCF9;position:sticky;left:0}
+.mx th.rn b{color:var(--muted);font-weight:500;margin-right:6px}
+.mx td.self{background:repeating-linear-gradient(45deg,#F3F0E8,#F3F0E8 4px,#ECE8DE 4px,#ECE8DE 8px)}
+.mx td.p{color:var(--accent);font-weight:700}
+.mx td.m{color:var(--blue);font-weight:700}
+.mx td.mut{background:var(--accentSoft)}
+.mx tr.noresp th.rn{color:#AAA79E}
+.mx tfoot th,.mx tfoot td{background:var(--soft);font-weight:600}
+.mx tfoot th{text-align:left;position:sticky;left:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:500 22px Georgia,serif}
+.stat span{font-size:12.5px;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.done{text-align:center;padding:34px 22px}
+.done .spark{width:52px;height:52px;margin-bottom:8px}
+.hidden{display:none}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px}
+:root{--bg:#F4EEE6;--card:#FBF7F1;--ink:#2A2523;--muted:#8A7C76;--line:#E6C4BF;--soft:#F3E8E0;--accent:#B8323A;--accent2:#C9474E;--accentSoft:#F5DCD8;--blue:#5B7FA6;--blueSoft:#E2E9F0;--ok:#6E8B4E;--px:"Courier New",ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--bg);font:15px/1.55 "Helvetica Neue",Arial,system-ui,sans-serif}
+.wrap{max-width:920px;margin:24px auto;padding:12px 18px 34px;border:1px solid var(--accent);background:var(--card)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.hi{font-style:italic;font-size:12.5px;color:var(--accent)}
+nav{background:transparent;border:0;padding:0;margin:0;gap:2px;border-radius:0;flex-wrap:wrap}
+nav button{font:700 11.5px var(--px);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);padding:6px 10px;border-radius:0}
+nav button.on{background:var(--accent);color:#fff;box-shadow:none}
+.hero svg{display:block;width:100%;height:auto}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:22px 0 28px;flex-wrap:wrap}
+.ttl h1{font:900 clamp(38px,8vw,74px)/.9 var(--px);color:var(--accent);margin:0;letter-spacing:-.03em;text-transform:uppercase}
+.ttl p{margin:8px 0 0;font-style:italic;font-size:12.5px;color:var(--accent)}
+.ttl .spark{width:58px;height:58px}
+.card{border-radius:0;padding:20px;margin-bottom:14px;background:var(--card);border-color:var(--line)}
+.card h2{font:700 13.5px/1.4 var(--px);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0 0 12px}
+.card h2::before{content:"✱ "}
+.card h3{font:600 16px/1.45 "Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.num{border-radius:0;background:var(--accent);color:#fff;font-family:var(--px)}
+.num.neg{background:var(--blue);color:#fff}
+.instr{background:var(--soft);border-radius:0;border-left:3px solid var(--accent)}
+select,textarea,input{border-radius:0!important;background:#fff!important;border-color:var(--line)!important}
+label.lbl{font:700 12px var(--px);text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.chip{border-radius:0;border-color:var(--line);background:#fff;font-size:13.5px}
+.chip:hover{border-color:var(--accent)}
+.btn{border-radius:0;background:var(--accent);font:700 12px var(--px);text-transform:uppercase;letter-spacing:.08em;padding:12px 18px}
+.btn::before{content:"✱";margin-right:10px;opacity:.75}.btn::after{content:"✱";margin-left:10px;opacity:.75}
+.btn:hover{background:#9E2830}
+.btn.ghost{color:var(--accent);border:1px solid var(--accent);background:transparent}
+.btn.ghost:hover{background:var(--accentSoft)}
+.btn.danger{color:#9E2830;border:1px solid var(--line);background:transparent}
+.seg{border-radius:0;border-color:var(--accent)}
+.seg button{font:700 11.5px var(--px);text-transform:uppercase;letter-spacing:.06em;background:transparent;color:var(--accent)}
+.seg button.on{background:var(--accent);color:#fff}
+.scroll{border-radius:0;border-color:var(--line)}
+.mx th.rn{background:var(--card)}
+.mx thead th,.mx tfoot th,.mx tfoot td{background:var(--soft)}
+.mx td.self{background:repeating-linear-gradient(45deg,#F3E8E0,#F3E8E0 4px,#EBDAD0 4px,#EBDAD0 8px)}
+.stat{border-radius:0;background:transparent;border:1px solid var(--line)}
+.stat b{font:700 22px var(--px);color:var(--accent)}
+.legend i{border-radius:0}
+.err{color:var(--accent)}
+footer{font-style:italic;color:var(--accent)}
+summary{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><span class="hi">( привет, группа 404 )</span>
+<nav>
+<button data-tab="survey" class="on">Анкета</button>
+<button data-tab="results" class="adm hidden">Результаты</button>
+<button data-tab="settings" class="adm hidden">Настройки</button>
+<button id="lock">🔒 Организатор</button>
+</nav></header>
+<div class="hero"><svg viewBox="0 0 900 300" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8E6DD"/><stop offset="1" stop-color="#DCE3DF"/></linearGradient><pattern id="dots" width="12" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#fff" opacity=".85"/><circle cx="9" cy="7.5" r="1.7" fill="#F3F1EA" opacity=".8"/></pattern><g id="fl"><circle cx="0" cy="-7" r="5"/><circle cx="6.7" cy="-2.2" r="5"/><circle cx="4.1" cy="5.7" r="5"/><circle cx="-4.1" cy="5.7" r="5"/><circle cx="-6.7" cy="-2.2" r="5"/><circle r="3" fill="#E3DED0"/></g></defs><rect width="900" height="300" fill="url(#sky)"/><circle cx="450" cy="76" r="31" fill="#EE7B45"/><circle cx="450" cy="76" r="21" fill="#F59C65"/><path d="M0 170 L90 132 L170 150 L260 114 L360 150 L450 126 L540 148 L640 110 L740 140 L820 122 L900 136 V300 H0Z" fill="#A5B7C1"/><path d="M0 186 C120 152 220 166 320 171 C420 176 520 142 640 151 C760 160 840 151 900 160 V300 H0Z" fill="#819FAD"/><path d="M0 206 C150 160 300 150 430 186 C540 216 620 160 760 150 C830 146 870 160 900 170 V300H0Z" fill="#6F8D45"/><path d="M0 230 C160 200 300 200 450 220 C600 240 720 200 900 206 V300H0Z" fill="#88A559"/><path d="M0 252 C200 234 400 240 560 249 C700 257 800 240 900 244 V300H0Z" fill="#A9BBA1"/><path d="M0 252 C200 234 400 240 560 249 C700 257 800 240 900 244 V300H0Z" fill="url(#dots)"/><g fill="#fff"><use href="#fl" transform="translate(70 122) scale(1.3)"/><use href="#fl" transform="translate(830 96) scale(1.2)"/><use href="#fl" transform="translate(250 218) scale(.9)"/><use href="#fl" transform="translate(170 250) scale(.8)"/><use href="#fl" transform="translate(560 205) scale(.9)"/><use href="#fl" transform="translate(380 258) scale(.8)"/><use href="#fl" transform="translate(720 262) scale(.85)"/></g></svg></div>
+<div class="ttl"><div><h1>Социо<br>метрия</h1><p>( изучение межличностных отношений в группе 404 )</p></div><svg class="spark" id="logo" viewBox="0 0 40 40"></svg></div>
+<main>
+<section id="view-survey"></section>
+<section id="view-results" class="hidden"></section>
+<section id="view-settings" class="hidden"></section>
+<section id="view-login" class="hidden"></section>
+</main>
+<footer>Ответы отправляются организатору и хранятся в защищённой таблице.</footer>
+</div>
+<script>
+const Q=[
+{id:"w_plus",crit:"work",sign:1,title:"С кем из группы вы хотели бы вместе работать над учебным проектом?"},
+{id:"w_minus",crit:"work",sign:-1,title:"С кем из группы вы не хотели бы вместе работать над учебным проектом?"},
+{id:"l_plus",crit:"leisure",sign:1,title:"С кем из группы вы хотели бы провести свободное время (пойти в поход, на праздник, в кино)?"},
+{id:"l_minus",crit:"leisure",sign:-1,title:"С кем из группы вы не хотели бы проводить свободное время?"}
+];
+const LS="sociometry_404";
+const DEF={members:["Александров Дмитрий","Аникина Мария","Бастрикова Анна","Васильева Мария","Глотова Елизавета","Дуксов Даниил","Злобина Анастасия","Иштуганова Карина","Кубаткина Алиса","Лаврентиади Мария","Люкшина Мария","Мулендеев Семён","Мусаев Павел","Никифоров Никита","Панфилова Кристина","Петухова Мария","Пономарева Ольга","Пучкова Яна","Рыбакова Кира","Сахаутдинова Алсу","Скороходова Мария","Соловьёва Елизавета"],max:3,responses:[]};
+let S=load(),cur=fresh(),crit="work",tab="survey";
+// АДРЕС ВЕБ-ПРИЛОЖЕНИЯ APPS SCRIPT: вставьте между кавычками ссылку, которая заканчивается на /exec
+const API_URL="https://script.google.com/macros/s/AKfycbyUCvrh-Ze05SOAGT7rYaAP_0sD-92uZUW3xbsirQMU2KMNfSvqvF0ME3a0hVzfxywz/exec";
+const ADMIN_PASS="123457799"; // пароль для просмотра результатов без сервера
+const QS=new URLSearchParams(location.search),LINK_API=API_URL||QS.get("api")||"";
+let API=LINK_API||"",netErr="",showNeg=false;
+let ADMIN=false;try{ADMIN=sessionStorage.getItem("soc_admin")==="1"}catch(e){}
+let PART=!ADMIN;
+const LV=["Звёзды","Предпочитаемые","Принятые","Изолированные"],LC=["#B8323A","#D9787A","#C9B8A8","#8FA6B5"];
+const GAS=`const KEY = "123457799"; // пароль организатора
+const QIDS = ["w_plus", "w_minus", "l_plus", "l_minus"];
+
+function sheet(name) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName(name) || ss.insertSheet(name);
+}
+function out(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+function getConfig() {
+  const v = sheet("config").getRange("A1").getValue();
+  return v ? JSON.parse(v) : { members: [], max: 3 };
+}
+function doGet(e) {
+  const p = e.parameter;
+  if (p.action === "config") return out({ ok: true, config: getConfig() });
+  if (p.action === "results") {
+    if (p.key !== KEY) return out({ ok: false, error: "Неверный ключ организатора" });
+    const rows = sheet("responses").getDataRange().getValues().filter(r => r[0] && r[6]);
+    return out({ ok: true, responses: rows.map(r => JSON.parse(r[6])) });
+  }
+  return out({ ok: false, error: "Неизвестный запрос" });
+}
+function doPost(e) {
+  const b = JSON.parse(e.postData.contents);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    if (b.action === "submit") {
+      const r = b.response;
+      if (!r || !getConfig().members.includes(r.who)) return out({ ok: false, error: "Участника нет в списке группы" });
+      const s = sheet("responses");
+      const data = s.getDataRange().getValues();
+      for (let i = data.length - 1; i >= 0; i--) if (data[i][0] === r.who) s.deleteRow(i + 1);
+      s.appendRow([r.who, new Date()].concat(QIDS.map(q => (r.answers[q] || []).join(", ")), [JSON.stringify(r)]));
+      return out({ ok: true });
+    }
+    if (b.key !== KEY) return out({ ok: false, error: "Неверный ключ организатора" });
+    if (b.action === "config") {
+      sheet("config").getRange("A1").setValue(JSON.stringify({ members: b.members, max: b.max }));
+      return out({ ok: true });
+    }
+    if (b.action === "clear") { sheet("responses").clear(); return out({ ok: true }); }
+    return out({ ok: false, error: "Неизвестный запрос" });
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+function fresh(){return{who:"",answers:{w_plus:[],w_minus:[],l_plus:[],l_minus:[]},done:false}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.members)return s}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+function spark(){let g='<g stroke="#B8323A" stroke-width="3.2" stroke-linecap="round">';for(let i=0;i<12;i++){const a=i*Math.PI/6+.13,r=i%2?13:17;g+=`<line x1="${20+Math.cos(a)*3}" y1="${20+Math.sin(a)*3}" x2="${(20+Math.cos(a)*r).toFixed(1)}" y2="${(20+Math.sin(a)*r).toFixed(1)}"/>`}return g+"</g>"}
+$("#logo").innerHTML=spark();
+function show(t){tab=t;document.querySelectorAll("nav button[data-tab]").forEach(x=>x.classList.toggle("on",x.dataset.tab===t));["survey","results","settings","login"].forEach(x=>$("#view-"+x).classList.toggle("hidden",x!==t));render()}
+document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$("#lock").onclick=()=>{if(ADMIN){setAdmin(false);S.key="";S.responses=API?[]:S.responses;save();show("survey")}else show("login")};
+function encode(o){return"SOC1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function decode(t){try{return JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))))}catch(e){return null}}
+function upsert(r){S.responses=S.responses.filter(x=>x.who!==r.who);S.responses.push(r);save()}
+function render(){if(!ADMIN&&(tab==="results"||tab==="settings")){show("survey");return}if(tab==="login")renderLogin();if(tab==="survey")renderSurvey();if(tab==="results")renderResults();if(tab==="settings")renderSettings()}
+
+function renderSurvey(){
+const v=$("#view-survey"),N=S.max;
+if(cur.done&&API){v.innerHTML=`<div class="card done"><svg class="spark" viewBox="0 0 40 40">${spark()}</svg><h2>Спасибо, ответ отправлен</h2><p class="muted">Страницу можно закрыть.</p>${PART?"":'<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="next">Следующий респондент</button></div>'}</div>`;const nx=$("#next");if(nx)nx.onclick=()=>{cur=fresh();renderSurvey();scrollTo(0,0)};return}
+if(cur.done){const r=S.responses.find(x=>x.who===cur.who);
+v.innerHTML=`<div class="card done"><svg class="spark" viewBox="0 0 40 40">${spark()}</svg><h2>Спасибо, ответ сохранён</h2><p class="muted">Если вы проходите опрос со своего устройства, скопируйте код ниже и отправьте его организатору опроса.</p><textarea class="code" id="mycode" readonly>${esc(encode(r))}</textarea><div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" id="cp">Скопировать код</button><button class="btn" id="next">Следующий респондент</button></div></div>`;
+$("#cp").onclick=()=>{const t=$("#mycode");t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value).catch(()=>{});$("#cp").textContent="Скопировано"};
+$("#next").onclick=()=>{cur=fresh();renderSurvey();scrollTo(0,0)};return}
+let h=(netErr?`<div class="card err">Нет связи с сервером опроса: ${esc(netErr)}. Проверьте интернет и обновите страницу.</div>`:"")+`<div class="card"><h2>Инструкция</h2><div class="instr">
+<p>Вам предлагается ответить на несколько вопросов об отношениях в вашей учебной группе. Отвечайте честно и самостоятельно, ни с кем не советуясь. Правильных и неправильных ответов здесь нет.</p>
+<p>В каждом вопросе можно выбрать <b>не более ${N}</b> ${N===1?"человека":"человек"}. В вопросах о выборе нужно отметить хотя бы одного одногруппника, вопросы об отклонении можно оставить без ответа. Один и тот же человек не может оказаться и среди выбранных, и среди отклонённых по одному критерию.</p>
+<p>Результаты используются только в обобщённом виде в рамках учебного проекта и не передаются одногруппникам или преподавателям.</p></div>
+<label class="lbl" for="who">Выберите себя в списке группы</label>
+<select id="who"><option value="">— не выбрано —</option>${S.members.map(m=>`<option ${m===cur.who?"selected":""}>${esc(m)}</option>`).join("")}</select></div>`;
+if(cur.who){Q.forEach((q,i)=>{const a=cur.answers[q.id],opp=Q.find(x=>x.crit===q.crit&&x.sign!==q.sign).id,neg=q.sign<0;
+h+=`<div class="card"><h3><span class="num ${neg?"neg":""}">${i+1}</span>${esc(q.title)}</h3><div class="muted small">${neg?"Необязательный вопрос. ":"Отметьте от 1 до "+N+". "}Нажмите на имя, чтобы выбрать или снять выбор.</div><div class="chips">`;
+S.members.filter(m=>m!==cur.who).forEach(m=>{const sel=a.includes(m),blocked=!sel&&(cur.answers[opp].includes(m)||a.length>=N);
+h+=`<button class="chip ${sel?"sel":""} ${neg?"neg":""}" data-q="${q.id}" data-n="${esc(m)}" ${blocked?"disabled":""}>${esc(m)}</button>`});
+h+=`</div><div class="counter">Выбрано: ${a.length} из ${N}</div></div>`});
+h+=`<div class="row"><button class="btn" id="send">Отправить ответы</button><button class="btn ghost" id="reset">Очистить</button></div><div class="err" id="err"></div>`}
+v.innerHTML=h;
+$("#who").onchange=e=>{cur=fresh();cur.who=e.target.value;renderSurvey()};
+v.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const a=cur.answers[c.dataset.q],n=c.dataset.n,i=a.indexOf(n);i>=0?a.splice(i,1):a.length<N&&a.push(n);const y=scrollY;renderSurvey();scrollTo(0,y)});
+if(cur.who){$("#reset").onclick=()=>{const w=cur.who;cur=fresh();cur.who=w;renderSurvey()};
+$("#send").onclick=()=>{const miss=Q.filter(q=>q.sign>0&&!cur.answers[q.id].length).map(q=>Q.indexOf(q)+1);
+if(miss.length){$("#err").textContent="Отметьте хотя бы одного человека в вопросах № "+miss.join(" и ")+".";return}
+if(S.responses.some(r=>r.who===cur.who)&&!confirm("Ответ этого участника уже есть. Заменить его новым?"))return;
+const r={who:cur.who,answers:JSON.parse(JSON.stringify(cur.answers)),ts:Date.now()};
+if(API){const b=$("#send");b.disabled=true;b.textContent="Отправка…";apiPost({action:"submit",response:r}).then(()=>{if(!PART)upsert(r);cur.done=true;renderSurvey();scrollTo(0,0)}).catch(e=>{b.disabled=false;b.textContent="Отправить ответы";$("#err").textContent="Не удалось отправить: "+e.message+". Попробуйте ещё раз."});return}
+upsert(r);cur.done=true;renderSurvey();scrollTo(0,0)}}}
+
+function calc(c){const M=S.members,n=M.length,qp=Q.find(q=>q.crit===c&&q.sign>0).id,qm=Q.find(q=>q.crit===c&&q.sign<0).id,by={};
+S.responses.forEach(r=>by[r.who]=r);
+const has=(i,j,q)=>{const r=by[M[i]];return!!r&&(r.answers[q]||[]).includes(M[j])};
+const P=Array(n).fill(0),Mi=Array(n).fill(0),Mu=Array(n).fill(0),cells=[];let pairs=0;
+for(let i=0;i<n;i++){cells[i]=[];for(let j=0;j<n;j++){if(i===j){cells[i][j]="self";continue}
+const p=has(i,j,qp),m=has(i,j,qm),mu=p&&has(j,i,qp);if(p)P[j]++;if(m)Mi[j]++;if(mu){Mu[j]++;if(i<j)pairs++}
+cells[i][j]=p?(mu?"pm":"p"):m?"m":""}}
+const st=P.map((p,j)=>n>1?(p-Mi[j])/(n-1):0);
+return{M,n,by,cells,P,Mi,Mu,st,pairs,coh:n>1?pairs/(n*(n-1)/2):0}}
+
+function renderResults(){
+const v=$("#view-results"),R=calc(crit),{M,n}=R,miss=M.filter(m=>!R.by[m]);
+const top=M.map((m,i)=>({m,s:R.st[i],p:R.P[i]})).sort((a,b)=>b.s-a.s||b.p-a.p);
+let h=`<div class="card"><h2>Сводка</h2>${API?`<div class="row" style="margin-bottom:12px"><button class="btn ghost" id="pull">Обновить ответы с сервера</button><span class="small muted" id="pullmsg">${S.key?"":"Укажите ключ организатора в настройках."}</span></div>`:""}
+<div class="stats"><div class="stat"><b>${S.responses.length} / ${n}</b><span>участников ответили</span></div>
+<div class="stat"><b>${R.pairs}</b><span>взаимных пар выбора</span></div>
+<div class="stat"><b>${R.coh.toFixed(2)}</b><span>индекс групповой сплочённости</span></div>
+<div class="stat"><b>${n&&S.responses.length?esc(top[0].m.split(" ")[0]):"—"}</b><span>наивысший статус</span></div></div>
+${miss.length?`<div class="muted small">Ещё не ответили: ${miss.map(esc).join(", ")}</div>`:`<div class="small" style="color:var(--ok)">Ответили все участники.</div>`}</div>
+<div class="card"><h2>Социоматрица</h2>
+<div class="seg"><button data-c="work" class="${crit==="work"?"on":""}">Деловой критерий</button><button data-c="leisure" class="${crit==="leisure"?"on":""}">Неформальный критерий</button></div>
+<div class="scroll"><table class="mx"><thead><tr><th class="rn">Кто выбирает ↓ · кого →</th>${M.map((m,j)=>`<th title="${esc(m)}">${j+1}</th>`).join("")}</tr></thead><tbody>`;
+M.forEach((m,i)=>{h+=`<tr class="${R.by[m]?"":"noresp"}"><th class="rn"><b>${i+1}</b>${esc(m)}</th>`;
+R.cells[i].forEach(c=>{h+=c==="self"?'<td class="self"></td>':c==="pm"?'<td class="p mut">+</td>':c==="p"?'<td class="p">+</td>':c==="m"?'<td class="m">−</td>':"<td></td>"});h+="</tr>"});
+const fr=(t,a)=>`<tr><th>${t}</th>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`;
+h+=`</tbody><tfoot>${fr("Получено выборов (+)",R.P)}${fr("Получено отклонений (−)",R.Mi)}${fr("Взаимных выборов",R.Mu)}${fr("Индекс статуса",R.st.map(x=>x.toFixed(2)))}</tfoot></table></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>+ выбор</span><span><i style="background:var(--blue)"></i>− отклонение</span><span><i style="background:var(--accentSoft)"></i>взаимный выбор</span><span>Индекс статуса = (выборы − отклонения) / (N − 1)</span></div></div>
+${charts(R)}
+<div class="card"><h2>Добавить ответы по кодам</h2><p class="muted small">Вставьте коды, которые прислали участники (можно несколько, каждый с новой строки).</p>
+<textarea class="code" id="codes" placeholder="SOC1:..."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="imp">Добавить</button><span class="small muted" id="impmsg"></span></div></div>
+<div class="card"><h2>Экспорт</h2><div class="row"><button class="btn ghost" id="csv">Скачать таблицу ответов (CSV)</button><button class="btn ghost" id="allc">Общий код всех ответов</button><button class="btn danger" id="clr">Удалить все ответы</button></div>
+<textarea class="code hidden" id="allbox" readonly style="margin-top:12px"></textarea></div>`;
+v.innerHTML=h;
+v.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{crit=b.dataset.c;renderResults()});
+const nt=$("#negt");if(nt)nt.onchange=()=>{showNeg=nt.checked;const y=scrollY;renderResults();scrollTo(0,y)};
+const pb=$("#pull");if(pb)pb.onclick=()=>{pb.disabled=true;$("#pullmsg").textContent="Загрузка…";pull().then(()=>renderResults()).catch(e=>{pb.disabled=false;$("#pullmsg").textContent="Ошибка: "+e.message})};
+$("#imp").onclick=()=>{let ok=0,bad=0;$("#codes").value.split(/\s+/).filter(Boolean).forEach(t=>{const o=t.startsWith("SOC1:")&&decode(t);
+const list=Array.isArray(o)?o:o?[o]:[];if(!list.length){bad++;return}list.forEach(r=>{if(r&&r.who&&r.answers){upsert(r);ok++}else bad++})});
+renderResults();$("#impmsg").textContent=`Добавлено: ${ok}${bad?", не распознано: "+bad:""}`};
+$("#csv").onclick=()=>{const rows=[["Респондент",...Q.map((q,i)=>(i+1)+". "+q.title)]];S.responses.forEach(r=>rows.push([r.who,...Q.map(q=>(r.answers[q.id]||[]).join(", "))]));
+const csv="\ufeff"+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="sociometry.csv";document.body.appendChild(a);a.click();a.remove()};
+$("#allc").onclick=()=>{const b=$("#allbox");b.classList.remove("hidden");b.value=encode(S.responses);b.select()};
+$("#clr").onclick=()=>{if(confirm("Удалить все сохранённые ответы? Это действие нельзя отменить.")){const done=()=>{S.responses=[];save();renderResults()};if(API&&S.key)apiPost({action:"clear",key:S.key}).then(done).catch(e=>alert("Не удалось удалить на сервере: "+e.message));else done()}}}
+
+async function apiGet(p){const r=await fetch(API+(API.includes("?")?"&":"?")+new URLSearchParams(p));const j=await r.json();if(!j.ok)throw new Error(j.error||"ошибка сервера");return j}
+async function apiPost(b){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)});const j=await r.json();if(!j.ok)throw new Error(j.error||"ошибка сервера");return j}
+async function pull(){if(!API)return;const c=await apiGet({action:"config"});
+if(c.config&&c.config.members&&c.config.members.length){S.members=c.config.members;S.max=c.config.max||3}else if(PART)throw new Error("организатор ещё не настроил опрос");
+if(!PART&&S.key){const r=await apiGet({action:"results",key:S.key});S.responses=r.responses||[]}if(!PART)save()}
+function levels(R){const t=R.P.reduce((a,b)=>a+b,0),mean=R.n?t/R.n:0,hi=Math.max(2,Math.ceil(mean*1.5));return R.P.map(p=>p===0?3:p>=hi?0:p>=mean?1:2)}
+function sociogram(R,L){const W=600,C=W/2,rad=[75,150,215,272],NR=15,pos=[];
+for(let k=0;k<4;k++){const ids=L.map((l,i)=>l===k?i:-1).filter(i=>i>=0);ids.forEach((i,t)=>{const r=(k===0&&ids.length===1)?0:rad[k],a=-Math.PI/2+k*.35+2*Math.PI*t/ids.length;pos[i]=[C+r*Math.cos(a),C+r*Math.sin(a)]})}
+let g=`<svg viewBox="0 0 ${W} ${W}" style="width:100%;max-width:600px;display:block;margin:0 auto"><defs><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:#D98C86"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:#5B7FA6"/></marker></defs>`;
+rad.forEach(r=>g+=`<circle cx="${C}" cy="${C}" r="${r}" style="fill:none;stroke:#E5DED3;stroke-dasharray:4 4"/>`);
+const ln=(i,j,st,mk)=>{const[x1,y1]=pos[i],[x2,y2]=pos[j],dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;return`<line x1="${(x1+ux*NR).toFixed(1)}" y1="${(y1+uy*NR).toFixed(1)}" x2="${(x2-ux*(NR+2)).toFixed(1)}" y2="${(y2-uy*(NR+2)).toFixed(1)}" style="${st}" ${mk?`marker-end="url(#${mk})"`:""}/>`};
+for(let i=0;i<R.n;i++)for(let j=0;j<R.n;j++){const c=R.cells[i][j];if(c==="pm"&&i<j)g+=ln(i,j,"stroke:#B8323A;stroke-width:3","");else if(c==="p")g+=ln(i,j,"stroke:#D98C86;stroke-width:1.4","ap");else if(c==="m"&&showNeg)g+=ln(i,j,"stroke:#5B7FA6;stroke-width:1.4;stroke-dasharray:5 4","am")}
+R.M.forEach((m,i)=>{const[x,y]=pos[i];g+=`<g><title>${esc(m)}: выборов ${R.P[i]}, отклонений ${R.Mi[i]}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${NR}" style="fill:${LC[L[i]]};stroke:${R.by[m]?"#fff":"#555"};stroke-width:2${R.by[m]?"":";stroke-dasharray:3 2"}"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" style="font:600 12px sans-serif;fill:#fff">${i+1}</text><text x="${x.toFixed(1)}" y="${(y+NR+13).toFixed(1)}" text-anchor="middle" style="font:11px sans-serif;fill:#5c5650">${esc(m.split(" ")[0])}</text></g>`});
+return g+"</svg>"}
+function bars(R){const o=R.M.map((m,i)=>({m,i,p:R.P[i],x:R.Mi[i],s:R.st[i]})).sort((a,b)=>b.s-a.s||b.p-a.p),mx=Math.max(1,...R.P,...R.Mi),LW=160,W=600,Z=LW+(W-LW)/2,sc=((W-LW)/2-30)/mx,H=26,HH=o.length*H;
+let g=`<svg viewBox="0 0 ${W} ${HH+26}" style="width:100%;display:block">`;
+o.forEach((r,k)=>{const y=k*H+4;g+=`<text x="${LW-8}" y="${y+15}" text-anchor="end" style="font:12px sans-serif;fill:#3d3929">${r.i+1}. ${esc(r.m)}</text>`;
+if(r.x)g+=`<rect x="${(Z-r.x*sc).toFixed(1)}" y="${y+3}" width="${(r.x*sc).toFixed(1)}" height="16" rx="3" style="fill:#5B7FA6"/><text x="${(Z-r.x*sc-5).toFixed(1)}" y="${y+15}" text-anchor="end" style="font:11px sans-serif;fill:#5B7FA6">−${r.x}</text>`;
+if(r.p)g+=`<rect x="${Z}" y="${y+3}" width="${(r.p*sc).toFixed(1)}" height="16" rx="3" style="fill:#B8323A"/><text x="${(Z+r.p*sc+5).toFixed(1)}" y="${y+15}" style="font:11px sans-serif;fill:#B8323A">+${r.p}</text>`});
+return g+`<line x1="${Z}" y1="0" x2="${Z}" y2="${HH+6}" style="stroke:#B9B2A6"/><text x="${Z-6}" y="${HH+20}" text-anchor="end" style="font:11px sans-serif;fill:#8A8F98">← отклонения</text><text x="${Z+6}" y="${HH+20}" style="font:11px sans-serif;fill:#8A8F98">выборы →</text></svg>`}
+function charts(R){if(!S.responses.length)return`<div class="card"><h2>Социограмма</h2><p class="muted">Диаграммы появятся после первых ответов.</p></div>`;
+const L=levels(R),cnt=[0,1,2,3].map(k=>L.filter(l=>l===k).length);
+return`<div class="card"><h2>Социограмма-мишень</h2><p class="muted small">В центре те, кого выбирают чаще всего, на внешнем круге те, кого не выбрал никто. Номера совпадают с социоматрицей, пунктирная обводка означает, что участник ещё не ответил.</p>${sociogram(R,L)}
+<div class="legend">${LV.map((t,k)=>`<span><i style="background:${LC[k]}"></i>${t}: ${cnt[k]}</span>`).join("")}<span><i style="background:#B8323A;height:3px"></i>взаимный выбор</span><span><i style="background:#D98C86;height:2px"></i>односторонний выбор</span></div>
+<label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px;cursor:pointer"><input type="checkbox" id="negt" style="width:auto" ${showNeg?"checked":""}>Показать отклонения (синий пунктир)</label></div>
+<div class="card"><h2>Выборы и отклонения</h2><p class="muted small">Участники упорядочены по индексу статуса.</p>${bars(R)}</div>`}
+function links(){if(!$("#plink"))return;const b=location.href.split(/[?#]/)[0]+(API_URL?"":"?api="+encodeURIComponent(API));$("#plink").value=b}
+function onlineHandlers(){links();$("#apisv").onclick=async()=>{const u=$("#apiu").value.trim(),k=$("#akey").value.trim(),msg=$("#apimsg");
+if(!u.startsWith("https://script.google")){msg.textContent="Вставьте адрес вида https://script.google.com/macros/s/…/exec";return}
+if(!k){msg.textContent="Введите ключ организатора.";return}
+S.api=u;S.key=k;API=u;save();msg.textContent="Проверка связи…";
+try{await apiPost({action:"config",key:k,members:S.members,max:S.max});await pull();msg.textContent="Подключено. Список группы отправлен на сервер.";$("#links").classList.remove("hidden");links()}catch(e){msg.textContent="Ошибка: "+e.message}}}
+async function init(){setAdmin(ADMIN);$("footer").textContent=API?"Ответы получает только организатор опроса, в отчёте они используются в обобщённом виде.":"Ответы сохраняются в этом браузере. Если вы проходите опрос со своего устройства, отправьте организатору код ответа.";
+if(API){$("#view-survey").innerHTML='<div class="card"><p class="muted">Загрузка опроса…</p></div>';try{await pull()}catch(e){netErr=e.message}}render()}
+function setAdmin(on){ADMIN=on;PART=!on;try{on?sessionStorage.setItem("soc_admin","1"):sessionStorage.removeItem("soc_admin")}catch(e){}
+document.querySelectorAll("nav .adm").forEach(b=>b.classList.toggle("hidden",!on));$("#lock").textContent=on?"Выйти":"🔒 Организатор"}
+function renderLogin(){const v=$("#view-login");
+v.innerHTML=`<div class="card"><h2>Вход для организатора</h2><p class="muted small">Результаты опроса видны только организатору. Введите пароль.</p><label class="lbl" for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password"><div class="row" style="margin-top:14px"><button class="btn" id="login">Войти</button><span class="small err" id="pwmsg"></span></div></div>`;
+const go=async()=>{const k=$("#pw").value.trim(),m=$("#pwmsg");if(!k)return;
+if(API){m.textContent="Проверка…";try{await apiGet({action:"results",key:k})}catch(e){m.textContent=/ключ/i.test(e.message)?"Неверный пароль":"Ошибка: "+e.message;return}}
+else if(k!==ADMIN_PASS){m.textContent="Неверный пароль";return}
+S.key=k;save();setAdmin(true);try{await pull()}catch(e){}show("results")};
+$("#login").onclick=go;$("#pw").onkeydown=e=>{if(e.key==="Enter")go()};$("#pw").focus()}
+function renderSettings(){
+const v=$("#view-settings");
+v.innerHTML=`<div class="card"><h2>Список группы</h2><p class="muted small">По одному участнику в строке, в том порядке, в каком они будут пронумерованы в социоматрице. Каждый участник должен получить одинаковый список, иначе коды ответов не совпадут.</p>
+<textarea id="mem" rows="12">${esc(S.members.join("\n"))}</textarea>
+<label class="lbl" for="max" style="margin-top:14px">Максимум выборов в одном вопросе</label>
+<input type="number" id="max" min="1" max="10" value="${S.max}" style="max-width:120px">
+<div class="row" style="margin-top:16px"><button class="btn" id="sv">Сохранить</button><span class="small muted" id="svmsg"></span></div></div>
+<div class="card"><h2>Онлайн-опрос по ссылке</h2><p class="muted small">Ответы участников будут собираться в вашу Google Таблицу через скрипт ниже.</p>
+<label class="lbl" for="apiu">Адрес веб-приложения Apps Script</label><input id="apiu" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(S.api||API||"")}">
+<label class="lbl" for="akey" style="margin-top:12px">Ключ организатора (то же значение, что KEY в скрипте)</label><input id="akey" type="password" value="${esc(S.key||"")}">
+<div class="row" style="margin-top:14px"><button class="btn" id="apisv">Подключить</button><span class="small muted" id="apimsg"></span></div>
+<div id="links" class="${API?"":"hidden"}"><label class="lbl" style="margin-top:14px">Ссылка для участников</label><textarea class="code" id="plink" readonly></textarea><p class="small muted" style="margin-top:8px">Отдельная ссылка организатору не нужна: откройте сайт, нажмите «Организатор» и введите пароль.</p></div>
+<details style="margin-top:16px"><summary class="small" style="cursor:pointer">Код скрипта для Google Таблицы</summary><textarea class="code" readonly rows="16" style="margin-top:8px">${esc(GAS)}</textarea></details></div>`;
+$("#sv").onclick=()=>{const m=[...new Set($("#mem").value.split("\n").map(s=>s.trim()).filter(Boolean))];
+if(m.length<3){$("#svmsg").textContent="Нужно минимум 3 участника.";return}
+S.members=m;S.max=Math.min(10,Math.max(1,parseInt($("#max").value)||3));save();cur=fresh();$("#svmsg").textContent="Сохранено. Участников: "+m.length;
+if(API&&S.key)apiPost({action:"config",key:S.key,members:S.members,max:S.max}).then(()=>{$("#svmsg").textContent+=". Список отправлен на сервер."}).catch(e=>{$("#svmsg").textContent+=". Ошибка сервера: "+e.message})};
+onlineHandlers()}
+init();
+</script>
+</body>
+</html>
